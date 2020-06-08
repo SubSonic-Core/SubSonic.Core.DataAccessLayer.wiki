@@ -1,4 +1,4 @@
-To utilize a command query approach to updating data we need three things
+To utilize a command query approach to deleting data we need three things
 1. Db Model
 2. User Defined Table Type
 3. Stored Procedure that accepts a data table as a parameter.
