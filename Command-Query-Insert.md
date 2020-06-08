@@ -43,34 +43,18 @@ namespace SubSonic.Integration.Tests.Database.Models
 ```
 ### DB Stored Procedure Definition
 ```
+using System.Collections.Generic;
+
 namespace SubSonic.Integration.Tests.Database.Procedures
 {
+    using Infrastructure;
+
     [DbStoredProcedure(nameof(InsertRealEstateProperty))]
     public class InsertRealEstateProperty
-        : DbSubSonicStoredProcedure
+        : DbSubSonicCommandQueryProcedure<Models.RealEstateProperty>
     {
         public InsertRealEstateProperty(IEnumerable<IEntityProxy> properties)
-        {
-            Properties = properties.Select(x =>
-            {
-                if (x is IEntityProxy<Models.RealEstateProperty> property)
-                {
-                    return property.Data;
-                }
-                return null;
-            })
-                .Where(x => x.IsNotNull())
-                .ToArray();
-        }
-
-        [DbSqlParameter(nameof(Properties), Direction = ParameterDirection.Input, SqlDbType = SqlDbType.Structured)]
-        public IEnumerable<Models.RealEstateProperty> Properties { get; }
-
-        [DbSqlParameter(nameof(Error), Direction = ParameterDirection.Output, SqlDbType = SqlDbType.VarChar)]
-        public override string Error { get => base.Error; set => base.Error = value; }
-
-        [DbSqlParameter(nameof(Result), Direction = ParameterDirection.ReturnValue, SqlDbType = SqlDbType.Int)]
-        public override int Result { get; set; }
+            : base(properties) { }
     }
 }
 ```
@@ -120,7 +104,7 @@ GO
 ### Insert Stored Procedure
 ```
 CREATE PROCEDURE [dbo].[InsertRealEstateProperty]
-	@properties [dbo].[RealEstateProperty] readonly,
+	@entities [dbo].[RealEstateProperty] readonly,
 	@error VARCHAR(MAX) out
 AS
 	DECLARE @output [dbo].[RealEstateProperty],
@@ -129,7 +113,7 @@ AS
 	BEGIN TRY
 		INSERT INTO [dbo].[RealEstateProperty]([StatusId], [HasParallelPowerGeneration], [HasSmartAccessControl], [HasElectricVehicleChargeStations])
 		OUTPUT inserted.* INTO @output
-		SELECT [StatusID], [HasParallelPowerGeneration], [HasSmartAccessControl], [HasElectricVehicleChargeStations] FROM @properties;
+		SELECT [StatusID], [HasParallelPowerGeneration], [HasSmartAccessControl], [HasElectricVehicleChargeStations] FROM @entities;
 	END TRY
 	BEGIN CATCH
 		
@@ -142,5 +126,4 @@ AS
 
 	SELECT [ID], [StatusID], [HasParallelPowerGeneration], [HasSmartAccessControl], [HasElectricVehicleChargeStations] FROM @output;
 RETURN @result
-GO
 ```
