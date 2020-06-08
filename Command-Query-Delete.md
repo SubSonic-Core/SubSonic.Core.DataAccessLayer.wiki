@@ -13,7 +13,7 @@ namespace SubSonic.Integration.Tests.Database.Models
     using Procedures;
 
     [Table(nameof(RealEstateProperty))]
-    [DbCommandQuery(DbQueryType.Update, typeof(UpdateRealEstateProperty))]
+    [DbCommandQuery(DbQueryType.Delete, typeof(DeleteRealEstateProperty))]
     public class RealEstateProperty
     {
         public RealEstateProperty()
