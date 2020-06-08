@@ -101,7 +101,7 @@ GO
 ALTER TABLE [dbo].[RealEstateProperty] CHECK CONSTRAINT [FK_RealEstateProperty_Status]
 GO
 ```
-### Insert Stored Procedure
+### Update Stored Procedure
 ```
 CREATE PROCEDURE [dbo].[UpdateRealEstateProperty]
 	@entities [dbo].[RealEstateProperty] readonly,
