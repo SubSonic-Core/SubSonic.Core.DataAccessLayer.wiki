@@ -110,12 +110,15 @@ CREATE PROCEDURE [dbo].[UpdateRealEstateProperty]
 AS
 	BEGIN TRAN;
 
-	DECLARE @result INT = 0;
+	DECLARE 
+		@result INT = 0,
+		@output [dbo].[RealEstateProperty];
 
 	BEGIN TRY
 		UPDATE [property] SET
 			[StatusId] = [data].[StatusID],
 			[HasParallelPowerGeneration] = [data].[HasParallelPowerGeneration]
+		OUTPUT INSERTED.* INTO @output
 		FROM [dbo].[RealEstateProperty] [property]
 			JOIN @entities [data] ON [property].[Id] = [data].[ID];
 	END TRY
@@ -131,5 +134,12 @@ AS
 
 	COMMIT TRAN;
 
+	SELECT
+		ID,
+		StatusID,
+		HasParallelPowerGeneration,
+		HasSmartAccessControl,
+		HasElectricVehicleChargeStations
+	FROM @output;
 RETURN @result
 ```
