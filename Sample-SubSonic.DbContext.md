@@ -1,4 +1,5 @@
 You will need the SubSonic.Core and SubSonic.Extensions.SqlServer nuget packages.
+This sample assumes that the service collection already exists and that logging has already been setup.
 
 ```
 using Microsoft.Extensions.DependencyInjection;
