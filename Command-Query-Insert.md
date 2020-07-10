@@ -38,7 +38,7 @@ namespace SubSonic.Integration.Tests.Database.Models
         public virtual bool HasElectricVehicleChargeStations { get; set; }
 
         [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "<Pending>")]
-        public virtual ICollection<Unit> Units { get; set; }
+        public virtual ISubSonicCollection<Unit> Units { get; set; }
     }
 }
 ```
