@@ -33,7 +33,7 @@ namespace TheDataLayer.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public string FullName { get; set; }
 
-        public virtual ICollection<Renter> Renters { get; set; }
+        public virtual ISubSonicCollection<Renter> Renters { get; set; }
     }
 }
 ```
