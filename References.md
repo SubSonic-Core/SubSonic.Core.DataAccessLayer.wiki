@@ -4,5 +4,6 @@
 * https://sqlperformance.com/2015/01/t-sql-queries/pagination-with-offset-fetch
 
 # Reference Projects
+* [Dasync/AsyncEnumerable](https://github.com/Dasync/AsyncEnumerable)
 * [MockDbProvider](https://github.com/abeven/MockDbProvider)
 * [SubSonic 3.0](https://github.com/subsonic/SubSonic-3.0)
