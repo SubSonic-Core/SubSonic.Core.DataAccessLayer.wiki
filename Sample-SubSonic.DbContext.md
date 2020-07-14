@@ -4,7 +4,6 @@ This sample assumes that the service collection already exists and that logging 
 ```
 using Microsoft.Extensions.DependencyInjection;
 using SubSonic;
-using SubSonic.Infrastructure;
 using SubSonic.Extensions;
 using SubSonic.Extensions.SqlServer;
 
