@@ -1,8 +1,3 @@
 <ul>
- <li>Static Properties and Fields, if the value can change during runtime prefix the declaration with the ThreadStaticAttribute.</li>
- <li>When SubSonic.Linq is being used, if you need to reference anything in the System.Linq namespace setup an alias, I.E.: 
- <ul>
-  <li>using SysLinq = System.Linq;</li>
-  <li>SysLinq.IQueryable</li>
- </ul></li>
+ <li>ThreadStaticAttribute, is not a magic bullet that will make your code thread safe. But, it is a good place to start when interference from another thread can have catastrophic results. However, there are some conditions while running asynchronous code where it is better to track the multiple threads and there instances. SharedDbConnectionScope, is an example of this.</li>
 </ul>
