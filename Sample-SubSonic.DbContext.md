@@ -11,7 +11,7 @@ using SubSonic.Extensions.SqlServer;
 namespace TheDataLayer
 {
 	public class DataContext
-		: SubSonic.DbContext
+		: SubSonicContext
 	{
 		private readonly IServiceCollection services = null;
 		
