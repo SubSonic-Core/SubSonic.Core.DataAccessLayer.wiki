@@ -15,11 +15,6 @@ namespace TheDataLayer.Models
 {
     public class Person
     {
-        public Person()
-        {
-            Renters = new HashSet<Renter>();
-        }
-
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ID { get; set; }
