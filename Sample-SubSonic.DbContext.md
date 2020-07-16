@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using SubSonic;
 using SubSonic.Extensions;
 using SubSonic.Extensions.SqlServer;
+using System;
 
 namespace TheDataLayer
 {
@@ -20,7 +21,7 @@ namespace TheDataLayer
         public DataContext(IServiceCollection services)
             : base()
         {
-            this.services = services;
+            this.services = services ?? throw new ArgumentNullException(nameof(services));
         }
 
         public ISubSonicSetCollection<Models.RealEstateProperty> RealEstateProperties { get; private set; }
@@ -35,6 +36,7 @@ namespace TheDataLayer
 
         protected override void OnDbConfiguring(DbContextOptionsBuilder config)
         {
+            config.SetServiceProvider(services.BuildServiceProvider());
             config.UseSqlClient((config, options) =>
             {
                 config
