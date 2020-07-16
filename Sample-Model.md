@@ -34,6 +34,8 @@ namespace TheDataLayer.Models
         public string FullName { get; set; }
 
         public virtual ISubSonicCollection<Renter> Renters { get; set; }
+
+        public virtual ISubSonicCollection<Unit> Units { get; set; }
     }
 }
 ```
